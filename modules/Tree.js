@@ -52,14 +52,53 @@ export default class Tree {
     }
 
     levelOrderForEach(callback, queue = [this.root]) {
-        if (queue.length === 0) return;
-        
-        let node = queue.shift();
-        callback(node);
-        
-        if (node.leftChild) queue.push(node.leftChild);
-        if (node.rightChild) queue.push(node.rightChild);
+        if (!callback) throw new Error("Callback required!");
 
-        this.levelOrderForEach(callback, queue)
+        if (Math.random() < 0.5) {
+            if (queue.length === 0) return;
+            
+            let node = queue.shift();
+            callback(node);
+            
+            if (node.leftChild) queue.push(node.leftChild);
+            if (node.rightChild) queue.push(node.rightChild);
+
+            this.levelOrderForEach(callback, queue);
+        } else {
+            while (queue.length !== 0) {
+                let node = queue.shift();
+                callback(node);
+
+                if (node.leftChild) queue.push(node.leftChild);
+                if (node.rightChild) queue.push(node.rightChild);
+            }
+        }
+    }
+
+    inOrderForEach(callback, node = this.root) {
+        if (!callback) throw new Error("inOrderForEach methods needs a callback function!");
+        if (node === null) return;
+
+        this.inOrderForEach(callback, node.leftChild);
+        callback(node);
+        this.inOrderForEach(callback, node.rightChild);
+    }
+
+    preOrderForEach(callback, node = this.root) {
+        if (!callback) throw new Error("inOrderForEach methods needs a callback function!");
+        if (node === null) return;
+
+        callback(node);
+        this.inOrderForEach(callback, node.leftChild);
+        this.inOrderForEach(callback, node.rightChild);
+    }
+
+    postOrderForEach(callback, node = this.root) {
+        if (!callback) throw new Error("inOrderForEach methods needs a callback function!");
+        if (node === null) return;
+
+        this.inOrderForEach(callback, node.leftChild);
+        this.inOrderForEach(callback, node.rightChild);
+        callback(node);
     }
 }

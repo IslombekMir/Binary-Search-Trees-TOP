@@ -19,6 +19,6 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 
 prettyPrint(tree.root);
 
-tree.levelOrderForEach(function (node) {
+tree.preOrderForEach(function (node) {
   console.log(node.data);
-})
+});

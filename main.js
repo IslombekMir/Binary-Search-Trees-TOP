@@ -1,8 +1,4 @@
-const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324, 19, 25, 44, 190];
-
 import Tree from "./modules/Tree.js";
-
-const tree = new Tree(arr);
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
   if (node === null) {
@@ -17,14 +13,43 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   }
 };
 
-tree.insert(7000);
-tree.insert(8000);
-tree.insert(9000);
-tree.insert(10000);
-tree.insert(11000);
+function createArr() {
+  const arr = [];
+  for (let i = 0; i < 100; i++) {
+    let num = Math.floor(Math.random() * 100);
+    arr.push(num);
+  }
+  return arr;
+}
 
-prettyPrint(tree.root);
+const tree = new Tree(createArr());
+console.log(tree.isBalanced());
 
+console.log("Level Order");
+tree.levelOrderForEach((node) => {
+  console.log(node.data);
+});
+
+console.log("Pre Order")
+tree.preOrderForEach((node) => {
+  console.log(node.data);
+});
+
+console.log("In Order");
+tree.inOrderForEach((node) => {
+  console.log(node.data);
+});
+
+console.log("Post Order");
+tree.postOrderForEach((node) => {
+  console.log(node.data);
+});
+
+tree.insert(100);
+tree.insert(200);
+tree.insert(300);
+tree.insert(400);
+
+console.log(tree.isBalanced())
 tree.rebalance();
-
-prettyPrint(tree.root);
+console.log(tree.isBalanced());

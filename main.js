@@ -1,4 +1,4 @@
-const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
+const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324, 19, 25, 44, 190];
 
 import Tree from "./modules/Tree.js";
 
@@ -17,8 +17,14 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   }
 };
 
+tree.insert(7000);
+tree.insert(8000);
+tree.insert(9000);
+tree.insert(10000);
+tree.insert(11000);
+
 prettyPrint(tree.root);
 
-tree.preOrderForEach(function (node) {
-  console.log(node.data);
-});
+tree.rebalance();
+
+prettyPrint(tree.root);

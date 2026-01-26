@@ -7,6 +7,7 @@ export default class Tree {
     }
 
     findNodes(value, node = this.root, parentNode = null) {
+        if (!node) return null;
         if (value === node.data) return [parentNode, node];
         
         if (value < node.data) {
@@ -101,4 +102,57 @@ export default class Tree {
         this.inOrderForEach(callback, node.rightChild);
         callback(node);
     }
+
+    depth(value, d = 0) {
+        if (this.findNodes(value) === null) return null;
+        else {
+            const parentNode = this.findNodes(value)[0];
+            if (!parentNode) return d;
+            d++;   
+            return this.depth(parentNode.data, d);
+        }
+        
+    }
+
+    height(value) {
+        const foundNode = this.findNodes(value)[1];
+        
+        function findHeight(node = foundNode, h = 0) {
+            if (node === null) return h - 1;
+            const leftHeight = findHeight(node.leftChild, h++);
+            const rightHeight = findHeight(node.rightChild, h++);
+
+            return leftHeight < rightHeight ? rightHeight : leftHeight;
+        }
+        return findHeight();
+    }
+
+    isBalanced() {
+        function dfs(node) {
+            if (node === null) return 0;
+
+            const leftHeight = dfs(node.leftChild);
+            if (leftHeight === -1) return -1;
+
+            const rightHeight = dfs(node.rightChild);
+            if (rightHeight === -1) return -1;
+
+            if (Math.abs(leftHeight - rightHeight) > 1) {
+                return -1;
+            }
+
+            return Math.max(leftHeight, rightHeight) + 1;
+        }
+
+        return dfs(this.root) !== -1;
+    }
+
+    rebalance() {
+        const values = [];
+        this.inOrderForEach((node) => {
+            values.push(node.data);
+        })
+        this.root = buildTree(values);
+    }
 }
+
